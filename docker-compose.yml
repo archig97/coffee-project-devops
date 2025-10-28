@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  app1:
+    build: .
+    environment:
+      ENABLE_ORDERS: "true"
+    ports: []
+  app2:
+    build: .
+    environment:
+      ENABLE_ORDERS: "true"
+    ports: []
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - app1
+      - app2
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/lb.conf:/etc/nginx/nginx.conf:ro
